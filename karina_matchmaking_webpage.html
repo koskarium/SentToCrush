@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,6 +28,12 @@
             color: #a83265;
         }
 
+        .subtitle {
+            color: #777;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+
         .names {
             font-size: 22px;
             color: #a83265;
@@ -34,11 +41,7 @@
             line-height: 1.8;
         }
 
-        .heart-icon {
-            font-size: 35px;
-        }
-
-        select, button {
+        input, select, button {
             padding: 12px;
             margin: 12px;
             font-size: 16px;
@@ -46,10 +49,10 @@
             border: 1px solid #ddd;
         }
 
-        select {
+        input, select {
             background-color: white;
             min-width: 220px;
-            cursor: pointer;
+            box-sizing: border-box;
         }
 
         button {
@@ -117,69 +120,148 @@
             }
         }
 
-        .subtitle {
-            color: #777;
-            font-size: 15px;
-            margin-top: 10px;
-        }
-
         .footer {
             margin-top: 60px;
             color: #999;
             font-size: 13px;
+        }
+
+        .input-group {
+            margin: 15px auto;
+        }
+
+        .input-group label {
+            display: block;
+            color: #a83265;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            input, select {
+                width: 90%;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <h1>Buscador del Destino </h1>
+    <h1>Buscador del Destino</h1>
 
     <p class="subtitle">
         A veces, el universo tiene sus propias maneras de unir a dos personas...
     </p>
 
     <div class="names">
-        <strong>Karina Valdivia</strong>
-        <br>
-        <span class="heart-icon">💕</span>
-        <br>
-        <strong>Kevin Negron</strong>
+        Descubre si el destino tiene algo preparado para ustedes
     </div>
 
-    <h3>¿Qué tan compatibles son sus signos zodiacales?</h3>
+    <h3>Calculadora de compatibilidad zodiacal</h3>
 
-    <p>Selecciona el signo de cada persona:</p>
+    <div class="input-group">
+        <label for="name1">Primera persona</label>
 
-    <select id="zodiac1">
-        <option value="">Signo de Karina</option>
-        <option value="Aries">Aries ♈</option>
-        <option value="Piscis">Piscis ♓</option>
-    </select>
+        <input
+            type="text"
+            id="name1"
+            placeholder="Escribe el primer nombre"
+        >
 
-    <br>
+        <select id="zodiac1">
+            <option value="">Selecciona su signo</option>
+            <option value="Aries">Aries ♈</option>
+            <option value="Tauro">Tauro ♉</option>
+            <option value="Geminis">Géminis ♊</option>
+            <option value="Cancer">Cáncer ♋</option>
+            <option value="Leo">Leo ♌</option>
+            <option value="Virgo">Virgo ♍</option>
+            <option value="Libra">Libra ♎</option>
+            <option value="Escorpio">Escorpio ♏</option>
+            <option value="Sagitario">Sagitario ♐</option>
+            <option value="Capricornio">Capricornio ♑</option>
+            <option value="Acuario">Acuario ♒</option>
+            <option value="Piscis">Piscis ♓</option>
+        </select>
+    </div>
 
-    <select id="zodiac2">
-        <option value="">Signo de Kevin</option>
-        <option value="Aries">Aries ♈</option>
-        <option value="Piscis">Piscis ♓</option>
-    </select>
+    <div class="input-group">
+        <label for="name2">Segunda persona</label>
 
-    <br>
+        <input
+            type="text"
+            id="name2"
+            placeholder="Escribe el segundo nombre"
+        >
+
+        <select id="zodiac2">
+            <option value="">Selecciona su signo</option>
+            <option value="Aries">Aries ♈</option>
+            <option value="Tauro">Tauro ♉</option>
+            <option value="Geminis">Géminis ♊</option>
+            <option value="Cancer">Cáncer ♋</option>
+            <option value="Leo">Leo ♌</option>
+            <option value="Virgo">Virgo ♍</option>
+            <option value="Libra">Libra ♎</option>
+            <option value="Escorpio">Escorpio ♏</option>
+            <option value="Sagitario">Sagitario ♐</option>
+            <option value="Capricornio">Capricornio ♑</option>
+            <option value="Acuario">Acuario ♒</option>
+            <option value="Piscis">Piscis ♓</option>
+        </select>
+    </div>
 
     <button onclick="matchNames()">
-        Descubrir nuestro destino ❤️
+        Descubrir la compatibilidad 
     </button>
 
     <div id="result"></div>
 
     <div class="footer">
-        Hecho con un poquito de magia y mucho cariño. ✨
+        Hecho con un poquito de magia (mathematica) y mucho cariño
     </div>
+
 
     <script>
 
+        function normalizeName(name) {
+            return name
+                .trim()
+                .toLowerCase()
+                .replace(/\s+/g, " ");
+        }
+
+        function isKevin(name) {
+            const validNames = [
+                "kevin",
+                "kevin negron",
+                "kevin n."
+            ];
+
+            return validNames.includes(normalizeName(name));
+        }
+
+        function isKarina(name) {
+            const validNames = [
+                "karina valdivia",
+                "karina",
+                "karina v."
+            ];
+
+            return validNames.includes(normalizeName(name));
+        }
+
         function matchNames() {
+
+            const name1 =
+                document.getElementById("name1").value;
+
+            const name2 =
+                document.getElementById("name2").value;
 
             const zodiac1 =
                 document.getElementById("zodiac1").value;
@@ -190,46 +272,85 @@
             const resultDiv =
                 document.getElementById("result");
 
-            // Verificar que ambos signos hayan sido seleccionados
+            // Validar nombres
 
-            if (!zodiac1 || !zodiac2) {
-
+            if (!name1.trim() || !name2.trim()) {
                 resultDiv.textContent =
-                    "¡Espera! Primero selecciona ambos signos zodiacales. ❤️";
-
+                    "¡Espera! Primero escribe ambos nombres.";
                 return;
             }
 
-            // Comprobar compatibilidad
+            // Validar signos zodiacales
 
-            if (
-                (zodiac1 === "Aries" && zodiac2 === "Piscis") ||
-                (zodiac1 === "Piscis" && zodiac2 === "Aries")
-            ) {
+            if (!zodiac1 || !zodiac2) {
+                resultDiv.textContent =
+                    "¡No olvides seleccionar ambos signos zodiacales!";
+                return;
+            }
+
+            // Comprobar las combinaciones especiales
+
+            const specialMatch =
+                (
+                    isKevin(name1) &&
+                    zodiac1 === "Aries" &&
+                    isKarina(name2) &&
+                    zodiac2 === "Piscis"
+                )
+                ||
+                (
+                    isKarina(name1) &&
+                    zodiac1 === "Piscis" &&
+                    isKevin(name2) &&
+                    zodiac2 === "Aries"
+                );
+
+            let matchPercent;
+
+            if (specialMatch) {
+
+                matchPercent = 100;
 
                 resultDiv.innerHTML =
-                    "Karina Valdivia ❤️ Kevin Negron" +
+                    "¡EL DESTINO HA HABLADO!" +
                     "<br><br>" +
-                    "¡Compatibilidad del 100%! 💕" +
+                    "Karina Valdivia 💕 Kevin Negron" +
+                    "<br><br>" +
+                    "¡Compatibilidad del " + matchPercent + "%!" +
+                    "<br><br>" +
+                    "Quizás algunas coincidencias no son tan coincidencia..." +
                     "<br>" +
-                    "¡El universo tenía otros planes para ustedes! ✨" +
-                    "<br><br>" +
-                    "Quizás algunas coincidencias no son tan coincidencia...";
+                    "El universo tenía otros planes para ustedes. ";
 
-                createHearts(40);
+                createHearts(50);
 
             } else {
 
+                // Cualquier otra combinación obtiene entre 0 y 24%
+
+                matchPercent = Math.floor(Math.random() * 25);
+
                 resultDiv.innerHTML =
-                    "¡El destino tiene sus misterios! ✨" +
-                    "<br>" +
-                    "Intenten descubrir qué les tiene preparado el universo...";
+                    capitalize(name1) + " ❤️ " +
+                    capitalize(name2) +
+                    "<br><br>" +
+                    "Compatibilidad: " + matchPercent + "%" +
+                    "<br><br>" +
+                    "Parece que el universo todavía tiene que pensarlo... :/";
 
             }
 
         }
 
-        // Crear corazones flotantes
+        // Capitalizar nombres para mostrarlos
+
+        function capitalize(name) {
+            return name.trim().replace(/\b\w/g, function(letter) {
+                return letter.toUpperCase();
+            });
+        }
+
+        // Animación de corazones
 
         function createHearts(count) {
 
